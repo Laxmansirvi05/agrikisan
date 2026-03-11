@@ -1,0 +1,5 @@
+{
+  "name": "KisanAI: Smart Farmer Assistant",
+  "description": "An AI-powered agricultural assistant for crop diagnosis, pest control, fertilizer recommendations, and government schemes.",
+  "requestFramePermissions": ["camera"]
+}

@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores farmer profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "location": { "type": "string" },
+        "cropsGrown": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Query": {
+      "title": "Farmer Query",
+      "description": "Stores history of queries and AI responses.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "category": { "type": "string", "enum": ["crop", "pest", "fertilizer", "scheme"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "question", "answer", "timestamp"]
+    },
+    "CropDiagnosis": {
+      "title": "Crop Diagnosis",
+      "description": "Stores results of crop image analysis.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "diagnosis": { "type": "string" },
+        "recommendations": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "imageUrl", "diagnosis", "timestamp"]
+    },
+    "Product": {
+      "title": "Agricultural Product",
+      "description": "Pesticides, fertilizers, and tools available for purchase.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string", "enum": ["pesticide", "fertilizer", "tool"] },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["name", "price", "category"]
+    }
+  },
+  "firestore": {
+    "users": { "schema": "UserProfile", "description": "Collection of user profiles" },
+    "queries": { "schema": "Query", "description": "History of AI interactions" },
+    "diagnoses": { "schema": "CropDiagnosis", "description": "Crop health records" },
+    "products": { "schema": "Product", "description": "Marketplace items" }
+  }
+}
